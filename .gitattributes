@@ -61,3 +61,31 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+
+# Принудительно используем LF для всех текстовых файлов
+* text=auto eol=lf
+
+# Явно указываем для основных типов файлов C#
+*.cs text eol=lf
+*.csproj text eol=lf
+*.sln text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+
+# Бинарные файлы не трогать вообще
+*.png binary
+*.jpg binary
+*.dll binary
+*.exe binary
+*.docx   binary
+*.doc    binary
+*.xlsx   binary
+*.xls    binary
+*.pptx   binary
+*.pdf    binary
+*.jpeg   binary
+*.gif    binary
+*.ico    binary
+*.zip    binary
