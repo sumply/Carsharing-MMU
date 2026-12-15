@@ -1,0 +1,56 @@
+classDiagram
+    direction TB
+
+    class Fleet {
+        +Cars
+        +Rentals
+    }
+    class Customer {
+        +Guid Id
+        +string Name
+    }
+    class Car {
+        +Guid Id
+        +string Plate
+        +CarStatus Status
+    }
+    class Tariff {
+        +Guid Id
+        +string Name
+        +decimal RatePerMinute
+    }
+    class Booking {
+        +Guid Id
+        +DateTimeOffset CreatedAt
+        +DateTimeOffset ExpiresAt
+        +BookingStatus Status
+        +IsActiveAt(now) bool
+    }
+    class Trip {
+        +Guid Id
+        +DateTimeOffset StartedAt
+        +DateTimeOffset? EndedAt
+        +decimal RateAtStart
+        +decimal? Amount
+    }
+    class RentalService {
+        +Bookings
+        +Trips
+        +FindAvailableCars(now)
+        +Reserve(customer, carId, now)
+        +Cancel(customer, bookingId, now)
+        +Expire(bookingId, now)
+        +StartTrip(customer, bookingId, tariff, now)
+        +FinishTrip(customer, tripId, now)
+        +GetRevenue(from, to)
+    }
+
+    Fleet "1" --> "0..*" Car : состав парка
+    Fleet "1" *-- "1" RentalService
+    RentalService "1" --> "0..*" Booking : история
+    Car "0..1" --> "0..1" Booking : действующая связь
+    Trip "0..1" --> "1" Booking
+    Booking "0..*" --> "1" Customer
+    Booking "0..*" --> "1" Car
+    Trip "0..*" --> "1" Tariff
+    RentalService "1" --> "0..*" Trip
