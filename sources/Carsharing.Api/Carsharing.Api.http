@@ -1,0 +1,54 @@
+@host = http://localhost:5261
+@admin = {{$processEnv AdminKey}}
+
+### Выполняйте запросы последовательно. Для повторного запуска измените номер.
+# @name car
+POST {{host}}/api/cars
+X-Api-Key: {{admin}}
+Content-Type: application/json
+
+{"plate":"А123ВС77"}
+
+###
+# @name tariff
+POST {{host}}/api/tariffs
+X-Api-Key: {{admin}}
+Content-Type: application/json
+
+{"name":"Поминутный","ratePerMinute":10}
+
+###
+# @name customer
+POST {{host}}/api/customers
+X-Api-Key: {{admin}}
+Content-Type: application/json
+
+{"name":"Анна"}
+
+###
+GET {{host}}/api/cars?available=true
+X-Api-Key: {{customer.response.body.$.apiKey}}
+
+###
+# @name booking
+POST {{host}}/api/bookings
+X-Api-Key: {{customer.response.body.$.apiKey}}
+Content-Type: application/json
+
+{"carId":"{{car.response.body.$.id}}"}
+
+###
+# @name trip
+POST {{host}}/api/bookings/{{booking.response.body.$.id}}/trips
+X-Api-Key: {{customer.response.body.$.apiKey}}
+Content-Type: application/json
+
+{"tariffId":"{{tariff.response.body.$.id}}"}
+
+###
+POST {{host}}/api/trips/{{trip.response.body.$.id}}/finish
+X-Api-Key: {{customer.response.body.$.apiKey}}
+
+###
+GET {{host}}/api/revenue?from=2026-01-01T00:00:00Z&to=2030-01-01T00:00:00Z
+X-Api-Key: {{admin}}

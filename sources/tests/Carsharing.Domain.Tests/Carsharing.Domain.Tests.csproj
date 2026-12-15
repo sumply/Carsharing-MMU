@@ -1,0 +1,5 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\Carsharing.Domain\Carsharing.Domain.csproj" />
+  </ItemGroup>
+</Project>

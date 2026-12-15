@@ -1,0 +1,40 @@
+%% PostgreSQL 18, один автопарк. Время в тиках UTC, деньги в рублях.
+%% Уникальные индексы по CarId и CustomerId действуют для Status = 'Active'.
+erDiagram
+    Customers ||--o{ Bookings : "оформляет"
+    Cars ||--o{ Bookings : "закрепляется"
+    Bookings ||--o| Trips : "основание"
+    Tariffs ||--o{ Trips : "задаёт ставку"
+
+    Customers {
+        uuid Id PK
+        varchar Name
+        varchar KeyHash UK
+    }
+    Cars {
+        uuid Id PK
+        varchar Plate UK
+        text Status "Available, Reserved, InUse, Maintenance"
+    }
+    Bookings {
+        uuid Id PK
+        uuid CarId FK
+        uuid CustomerId FK
+        bigint CreatedAt
+        bigint ExpiresAt "Через 15 минут"
+        text Status "Active, Cancelled, Expired, Converted"
+    }
+    Tariffs {
+        uuid Id PK
+        varchar Name
+        numeric RatePerMinute "Рубли за минуту"
+    }
+    Trips {
+        uuid Id PK
+        uuid BookingId FK, UK
+        uuid TariffId FK
+        bigint StartedAt
+        numeric RateAtStart
+        bigint EndedAt "NULL до завершения"
+        numeric Amount "NULL до завершения"
+    }

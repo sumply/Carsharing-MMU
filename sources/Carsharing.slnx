@@ -1,0 +1,10 @@
+<Solution>
+
+  <Folder Name="/Tests/">
+    <Project Path="tests/Carsharing.Domain.Tests/Carsharing.Domain.Tests.csproj" />
+    <Project Path="tests/Carsharing.Integration.Tests/Carsharing.Integration.Tests.csproj" />
+  </Folder>
+
+  <Project Path="Carsharing.Api/Carsharing.Api.csproj" />
+  <Project Path="Carsharing.Domain/Carsharing.Domain.csproj" />
+</Solution>
